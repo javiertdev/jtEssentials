@@ -1,0 +1,48 @@
+{
+    "name": "@javiert.dev/essentials",
+    "version": "1.0.0",
+    "description": "A library with a variety of useful functions that I consider essential in most web development projects",
+    "author": {
+        "name": "javiert.dev",
+        "email": "npm@javiert.dev",
+        "url": "https://javiert.dev"
+    },
+    "homepage": "https://github.com/javiertdev/jtEssentials/wiki",
+    "repository": "github:javiertdev/jtEssentials",
+    "license": "MIT",
+    "keywords": [
+        "jtessentials",
+        "essentials",
+        "typescript",
+        "javascript",
+        "library",
+        "utils"
+    ],
+    "type": "module",
+    "main": "./index.js",
+    "exports": {
+        ".": {
+            "import": "./index.js",
+            "require": "./index.js"
+        }
+    },
+    "scripts": {
+        "clear": "rm -r ./dist",
+        "dev": "jtexec ./src/index.ts",
+        "build": "tsc && node ./pkgBuild.cjs",
+        "test": "npm run build && node tests/test-suite.js",
+        "publish:local": "npm run build && cd dist && npm publish --registry http://localhost:4873",
+        "publish:npm": "npm run build && cd dist && npm publish --access public",
+        "min": "browserify ./dist/index.js -o ./dist/jt.essentials.bundle.js && uglifyjs ./dist/jt.essentials.bundle.js -o ./dist/jt.essentials.min.js"
+    },
+    "dependencies": {
+        "crypto-js": "^4.2.0"
+    },
+    "devDependencies": {
+        "@types/crypto-js": "^4.2.2",
+        "browserify": "^17.0.1",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.8.3",
+        "uglify-js": "^3.19.3"
+    }
+}
